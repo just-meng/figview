@@ -1,0 +1,24 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "figview"
+version = "0.1.0"
+description = "Browse a folder of figures named the BIDS way (sub-*/ses-*), by keyboard, in the browser"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+dependencies = [
+    "panel>=1.4",
+    "param>=1.12",
+]
+
+[project.scripts]
+figview = "figview.app:main"
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[tool.pytest.ini_options]
+markers = ["requires_review: AI-written, not yet reviewed by a human"]
